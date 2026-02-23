@@ -2,7 +2,7 @@
 import random
 
 game = [ ["1","2","3"],
-         ["3","5","6"],
+         ["4","5","6"],
          ["7","8","9"]
 ]
 
@@ -17,6 +17,11 @@ choice ={
     "8":[2,1] ,
     "9":[2,2] ,
 }
+number_of_user_moves=0
+number_of_computer_moves=0
+game_is_on =True
+winning_moves=[[1,2,3],[4,5,6],[7,8,9],[1,4,7],[2,5,8],[3,6,9],[1,5,9],[3,5,7]]
+
 
 def game_board ():
     for i in range(0,3):
@@ -25,13 +30,16 @@ def game_board ():
             print("----------")
 
 user_moves=[]
+pc_moves=[]
 
 
 def game_start():
+    global number_of_user_moves
+    global number_of_computer_moves
     user_choice = input("give your choice ")
-    computer_choice = str(random.randint(0,9))
+    computer_choice = str(random.randint(1,9))
 
-    if int(user_choice)>9 :
+    if int(user_choice)>9  :
         print("invalide choice ")
         user_choice = input("give your choice ")
     
@@ -40,10 +48,36 @@ def game_start():
         user_choice = input("give your choice")
         
     user_moves.append(user_choice)
+    pc_moves.append(computer_choice)
+
+    if computer_choice in pc_moves or computer_choice in user_moves  :
+        computer_choice = str(random.randint(1,9))  
+
 
     game[choice[user_choice][0]][choice[user_choice][1]] = "O"
-    game[choice[computer_choice][0]][choice[computer_choice][1]] = "X"
+    number_of_user_moves+=1
 
-for i in range (0,3) :
-    game_start()
-    game_board()
+    game[choice[computer_choice][0]][choice[computer_choice][1]] = "X"
+    number_of_computer_moves+=1
+
+def winner_checking(usermoves, computermoves):
+    usermoves = list(map(int, usermoves))
+    computermoves = list(map(int, computermoves))
+    global game_is_on
+    for moves in winning_moves:
+        if all(move in usermoves for move in moves):
+            print("User wins")
+            return True
+
+    for moves in winning_moves:
+        if all(move in computermoves for move in moves):
+            print("Computer wins")
+            game_is_on=False
+            return 
+    if number_of_computer_moves+number_of_user_moves>=9:
+        print("game draw")
+        game_is_on=False
+        return 
+    return 
+
+

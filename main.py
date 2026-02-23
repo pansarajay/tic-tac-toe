@@ -1,3 +1,4 @@
+
 import random
 
 game = [ ["1","2","3"],
@@ -23,6 +24,7 @@ def game_board ():
         if i<2 :
             print("----------")
 
+user_moves=[]
 
 
 def game_start():
@@ -32,6 +34,12 @@ def game_start():
     if int(user_choice)>9 :
         print("invalide choice ")
         user_choice = input("give your choice ")
+    
+    if user_choice in user_moves :
+        print("choose another move")
+        user_choice = input("give your choice")
+        
+    user_moves.append(user_choice)
 
     game[choice[user_choice][0]][choice[user_choice][1]] = "O"
     game[choice[computer_choice][0]][choice[computer_choice][1]] = "X"

@@ -81,3 +81,6 @@ def winner_checking(usermoves, computermoves):
     return 
 
 
+game_board()
+game_start()
+game_board()
